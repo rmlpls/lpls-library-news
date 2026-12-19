@@ -1,0 +1,38 @@
+name: Update LPLS Library News
+
+on:
+  schedule:
+    # Runs at 8:00 AM and 4:00 PM EST (13:00 and 21:00 UTC)
+    - cron: '0 13,21 * * *'
+  workflow_dispatch: # Adds a manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install google-genai
+        run: pip install -U google-genai
+
+      - name: Run library news agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python library_news.py
+
+      - name: Commit and push updated index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Update library news digest"
+          git push
