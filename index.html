@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPLS Library News Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lpls-plum: #3e3554;
+      --lpls-teal: #1cbdbc;
+      --lpls-ice: #c0dee5;
+      --lpls-rust: #873820;
+      --bg-page: #f5f9fa;
+      --card-bg: #ffffff;
+      --text-main: #252033;
+      --text-muted: #5b556b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Source Serif 4", Georgia, serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Branded Header */
+    header {
+      background-color: var(--lpls-plum);
+      color: #ffffff;
+      border-bottom: 6px solid var(--lpls-teal);
+      padding: 1.5rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .title-group h1 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .title-group .subtitle {
+      font-family: "DIN Condensed", "Oswald", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lpls-ice);
+      margin-top: 0.25rem;
+    }
+
+    .updated-pill {
+      margin-left: auto;
+      font-family: "DIN Condensed", "Oswald", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(192, 222, 229, 0.4);
+      color: #ffffff;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* Navigation Tabs */
+    nav {
+      background-color: var(--lpls-ice);
+      border-bottom: 1px solid rgba(62, 53, 84, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      overflow-x: auto;
+    }
+
+    .nav-inner a {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--lpls-plum);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-inner a:hover {
+      background-color: var(--lpls-plum);
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 2px solid var(--lpls-ice);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-badge {
+      font-family: "DIN Condensed", "Oswald", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: var(--lpls-teal);
+      color: #162426;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .section-header h2 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--lpls-plum);
+    }
+
+    /* Story Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(62, 53, 84, 0.12);
+      border-top: 4px solid var(--lpls-plum);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(62, 53, 84, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(62, 53, 84, 0.1);
+    }
+
+    .card-source {
+      font-family: "DIN Condensed", "Oswald", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lpls-rust);
+      margin-bottom: 0.4rem;
+    }
+
+    .card h3 {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+    }
+
+    .card h3 a {
+      color: var(--lpls-plum);
+      text-decoration: none;
+    }
+
+    .card h3 a:hover {
+      color: var(--lpls-rust);
+      text-decoration: underline;
+    }
+
+    .card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .read-link {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lpls-rust);
+      text-decoration: none;
+      align-self: flex-start;
+    }
+
+    .read-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--lpls-ice);
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="LPLS-LOGO_2_Color_2025.png" alt="Lorain Public Library System Logo" class="logo" />
+      <div class="title-group">
+        <h1>Library News Digest</h1>
+        <div class="subtitle">Lorain Public Library System &bull; Staff Briefing</div>
+      </div>
+      <div class="updated-pill">Updated: Dec 19, 2026 at 06:10 PM EST</div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#ohio">Ohio</a>
+      <a href="#national">National</a>
+      <a href="#international">International</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="ohio">
+      <div class="section-header">
+        <span class="section-badge">Local &amp; State</span>
+        <h2>Ohio Libraries</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-source">10TV / Ohio Capital Journal</div>
+          <h3><a href="https://www.10tv.com/article/news/local/ohio-republicans-sexual-identity-gender-orientation-bills-lost-lame-duck/530-3aeb0b7d-f1c4-4b91-b9c2-884766380b4a" target="_blank" rel="noopener noreferrer">2 attempts to compel Ohio libraries to move sexual orientation, gender material fail in lame-duck</a></h3>
+          <p>Two lame-duck legislative efforts to force Ohio public libraries to relocate materials related to sexual orientation or gender identity away from minors failed to pass. One proposal was abandoned in committee under House Bill 645, while a separate veto-override attempt in the Ohio House fell short with 11 Republicans joining Democrats in opposition.</p>
+          <a class="read-link" href="https://www.10tv.com/article/news/local/ohio-republicans-sexual-identity-gender-orientation-bills-lost-lame-duck/530-3aeb0b7d-f1c4-4b91-b9c2-884766380b4a" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">Business Journal Daily</div>
+          <h3><a href="https://businessjournaldaily.com/legislation-would-alter-mahoning-library-board-threaten-funding/" target="_blank" rel="noopener noreferrer">Legislation Would Alter Mahoning Library Board, Threaten Funding</a></h3>
+          <p>The Ohio legislature approved House Bill 258, which would replace the Public Library of Youngstown &amp; Mahoning County&#x27;s current trustee board with a seven-member board appointed by county commissioners. Library CEO Aimee Fifarek urged Gov. Mike DeWine to veto the measure, warning that noncompliance could cost the system 95% of its budget.</p>
+          <a class="read-link" href="https://businessjournaldaily.com/legislation-would-alter-mahoning-library-board-threaten-funding/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">Scioto Analysis</div>
+          <h3><a href="https://www.sciotoanalysis.com/news/ohio-leads-the-nation-in-library-borrowing-as-state-funding-falls" target="_blank" rel="noopener noreferrer">Ohio Leads the Nation in Library Borrowing as State Funding Falls</a></h3>
+          <p>A new analysis reports that Ohio ranks first nationally in physical library circulation per capita (9.17) and fourth in visits per capita (4.07) despite state Public Library Fund cuts. With Ohio shifting away from a fixed 1.7% tax-revenue formula to set budget appropriations, libraries are increasingly relying on local voter-approved levies.</p>
+          <a class="read-link" href="https://www.sciotoanalysis.com/news/ohio-leads-the-nation-in-library-borrowing-as-state-funding-falls" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">BG Independent News</div>
+          <h3><a href="https://bgindependentmedia.org/library-board-wraps-up-an-active-year-at-final-2026-meeting/" target="_blank" rel="noopener noreferrer">Library board wraps up an active year at final 2026 meeting</a></h3>
+          <p>The Wood County District Public Library board unanimously approved a debt-free 2027 budget of roughly $3.72 million, dedicating nearly 20% ($737,000) to new library materials and $500,000 to capital projects. Trustees also approved pay adjustments including a $46,596 staff raise pool and $20,000 for market adjustments.</p>
+          <a class="read-link" href="https://bgindependentmedia.org/library-board-wraps-up-an-active-year-at-final-2026-meeting/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">Jane Friedman</div>
+          <h3><a href="https://janefriedman.com/the-cleveland-public-library-launches-a-book-publishing-arm/" target="_blank" rel="noopener noreferrer">The Cleveland Public Library launches a book publishing arm</a></h3>
+          <p>Cleveland Public Library has launched Open Shelf Press, a new publishing imprint for fiction and nonfiction writers based in Cuyahoga County. Selected authors will receive $1,000 honorariums and have their books distributed in both paperback and ebook formats.</p>
+          <a class="read-link" href="https://janefriedman.com/the-cleveland-public-library-launches-a-book-publishing-arm/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article></div>
+    </section>
+
+    <section id="national">
+      <div class="section-header">
+        <span class="section-badge">United States</span>
+        <h2>National News</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-source">American Library Association</div>
+          <h3><a href="https://www.ala.org/news/2026/12/congress-passes-legislation-protecting-independence-library-congress-ceding-librarys-0" target="_blank" rel="noopener noreferrer">Congress passes legislation protecting independence of Library of Congress, ceding Library&#x27;s authority over U.S. Copyright Office</a></h3>
+          <p>As part of a stopgap spending bill signed Dec. 12, Congress established a bipartisan congressional commission to appoint the Librarian of Congress, protecting the agency from political removal. The American Library Association welcomed that independence but expressed disappointment that the law shifts supervisory authority over the U.S. Copyright Office away from the Library.</p>
+          <a class="read-link" href="https://www.ala.org/news/2026/12/congress-passes-legislation-protecting-independence-library-congress-ceding-librarys-0" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">WKMG ClickOrlando</div>
+          <h3><a href="https://www.clickorlando.com/news/local/2026/12/17/sumter-county-libraries-face-closure-under-amendment-3-budget-cuts/" target="_blank" rel="noopener noreferrer">Sumter County libraries face closure under Amendment 3 budget cuts</a></h3>
+          <p>Sumter County, Florida commissioners are considering closing The Villages Public Library at Belvedere and the Lake Panasoffkee Library by June 2027 and halving hours at remaining branches to offset Amendment 3 budget pressures. The proposed cuts, expected to face a formal vote in January, would save nearly $613,000 next year.</p>
+          <a class="read-link" href="https://www.clickorlando.com/news/local/2026/12/17/sumter-county-libraries-face-closure-under-amendment-3-budget-cuts/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">The Advocate</div>
+          <h3><a href="https://www.advocate.com/politics/states/alabama-trans-book-ban-lawsuit" target="_blank" rel="noopener noreferrer">Alabama AG argues public library shelves are &#x27;not for private expression&#x27; in defense of transgender book ban</a></h3>
+          <p>Alabama Attorney General Steve Marshall&#x27;s office asked a federal judge to dismiss a lawsuit from Read Freely Alabama and three LGBTQ+ authors challenging state restrictions on children&#x27;s books featuring transgender characters. State attorneys argued that library collection decisions constitute government speech protected from First Amendment challenges.</p>
+          <a class="read-link" href="https://www.advocate.com/politics/states/alabama-trans-book-ban-lawsuit" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">City of Boise</div>
+          <h3><a href="https://www.cityofboise.org/news/library/2026/december/boise-public-library-announces-most-checked-out-new-releases-for-2026/" target="_blank" rel="noopener noreferrer">Boise Public Library Announces Most Checked-out New Releases for 2026</a></h3>
+          <p>Boise Public Library released its year-end lists of the most borrowed new releases across adult, teen, youth, and media collections in 2026. Top titles included Virginia Evans&#x27;s The Correspondent for adults, Katie Bernet&#x27;s Beth Is Dead for teens, and Zootopia 2 among movies.</p>
+          <a class="read-link" href="https://www.cityofboise.org/news/library/2026/december/boise-public-library-announces-most-checked-out-new-releases-for-2026/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article></div>
+    </section>
+
+    <section id="international">
+      <div class="section-header">
+        <span class="section-badge">Global</span>
+        <h2>International News</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-source">The Guardian</div>
+          <h3><a href="https://www.theguardian.com/politics/2026/dec/12/burnham-pledges-youth-clubs-libraries-and-green-spaces-for-deprived-english-towns" target="_blank" rel="noopener noreferrer">Burnham pledges youth clubs, libraries and green spaces for deprived English towns</a></h3>
+          <p>Under a 10-year revitalization plan, Andy Burnham pledged dedicated funding to ensure Britain&#x27;s most deprived areas have access to a library, youth club, and green space by 2030, expanding to every community in England by 2036. The proposal aims to reverse austerity-era closures that disproportionately affected poorer towns.</p>
+          <a class="read-link" href="https://www.theguardian.com/politics/2026/dec/12/burnham-pledges-youth-clubs-libraries-and-green-spaces-for-deprived-english-towns" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">CBC News</div>
+          <h3><a href="https://www.cbc.ca/news/canada/hamilton/hamilton-library-most-popular-2026-9.7467992" target="_blank" rel="noopener noreferrer">Hamilton readers couldn&#x27;t get enough of Freida McFadden books, Heated Rivalry in 2026</a></h3>
+          <p>Hamilton Public Library in Ontario released its most-borrowed titles of 2026, highlighting psychological thrillers by Freida McFadden and local favorite Vinh Nguyen&#x27;s memoir The Migrant Rain Falls in Reverse. Rachel Reid&#x27;s Heated Rivalry topped the eBook fiction list, boosted by its hit TV adaptation filmed in Hamilton.</p>
+          <a class="read-link" href="https://www.cbc.ca/news/canada/hamilton/hamilton-library-most-popular-2026-9.7467992" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">IFLA</div>
+          <h3><a href="https://www.ifla.org/news/inviting-entries-the-2027-ifla-pressreader-international-marketing-award/" target="_blank" rel="noopener noreferrer">Inviting Entries: The 2027 IFLA PressReader International Marketing Award</a></h3>
+          <p>The International Federation of Library Associations and Institutions and PressReader opened applications for the 2027 International Library Marketing Award honoring standout library campaigns from 2026. Three winning libraries will receive travel grants of up to €3,500 to attend the 2027 World Library and Information Congress in London, with entries due February 27, 2027.</p>
+          <a class="read-link" href="https://www.ifla.org/news/inviting-entries-the-2027-ifla-pressreader-international-marketing-award/" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="card-source">Government of Canada</div>
+          <h3><a href="https://www.canada.ca/en/library-archives/corporate/about-us/strategies-initiatives/accessibility-plan/progress-reports/2026.html" target="_blank" rel="noopener noreferrer">Accessibility progress report 2026 for Library and Archives Canada</a></h3>
+          <p>Library and Archives Canada published its 2026 accessibility progress report detailing first-year milestones under its 2026–2028 Accessibility Plan, including expanded hybrid events, plain-language training, and bilingual podcast transcripts. The report also notes accessibility planning underway for Ādisōke, the joint facility shared with Ottawa Public Library.</p>
+          <a class="read-link" href="https://www.canada.ca/en/library-archives/corporate/about-us/strategies-initiatives/accessibility-plan/progress-reports/2026.html" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
+        </article></div>
+    </section>
+  </main>
+
+  <footer>
+    Lorain Public Library System &bull; Automated Library News Briefing
+  </footer>
+</body>
+</html>
